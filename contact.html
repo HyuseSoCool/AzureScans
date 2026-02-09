@@ -202,6 +202,29 @@
             }
         }
 
+        @media (max-width: 1023px) {
+          .nav-links {
+            position: absolute;
+            top: calc(100% + 0.5rem);
+            left: 1.5rem;
+            right: 1.5rem;
+            background-color: rgba(0, 0, 0, 0.95);
+            border: 1px solid rgba(96, 165, 250, 0.2);
+            border-radius: 0.75rem;
+            flex-direction: column;
+            padding: 0.5rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+          }
+
+          .nav-links.mobile-open {
+            display: flex;
+          }
+
+          .nav-links li a {
+            padding: 0.75rem 1.25rem;
+          }
+        }
+
     .page-header {
       max-width: 1200px;
       margin: 2rem auto;
@@ -487,7 +510,7 @@
                 <span class="logo-text">Azure Scans</span>
             </a>
 
-            <ul class="nav-links">
+            <ul class="nav-links" id="primary-navigation">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="manwhas.html">Manwhas</a></li>
                 <li><a href="about.html">About</a></li>
@@ -500,7 +523,7 @@
 
             <button class="signin-btn">Sign In</button>
 
-            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+            <button class="menu-btn" type="button" aria-controls="primary-navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
 
         </div>
     </nav>
@@ -619,5 +642,35 @@
             </div>
         </div>
     </footer>
+<script>
+  function toggleMenu() {
+    const navLinks = document.querySelector(".nav-links")
+    const menuButton = document.querySelector(".menu-btn")
+
+    if (!navLinks) return
+
+    navLinks.classList.toggle("mobile-open")
+    const isOpen = navLinks.classList.contains("mobile-open")
+
+    if (menuButton) {
+      menuButton.setAttribute("aria-expanded", isOpen ? "true" : "false")
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const navLinks = document.querySelector(".nav-links")
+    if (!navLinks) return
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("mobile-open")
+        const menuButton = document.querySelector(".menu-btn")
+        if (menuButton) {
+          menuButton.setAttribute("aria-expanded", "false")
+        }
+      })
+    })
+  })
+</script>
 </body>
 </html>
