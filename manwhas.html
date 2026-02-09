@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manwhas Azure Scans</title>
+  <link rel="icon" type="gif" href="log.gif"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --background: #0f0810;
+      --foreground: #f5f5f5;
+      --card: #1a1425;
+      --primary: #8b5cf6;
+      --secondary: #6d28d9;
+      --accent: #a78bfa;
+      --border: #2d1b4e;
+    }
+
+    body {
+      background-color: black;
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.6;
+    }
+
+          /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(96, 165, 250, 0.2);
+        }
+
+        .nav-container {
+            max-width: 80rem;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .logo-box {
+            width: 2rem;
+            height: 2rem;
+            background: linear-gradient(135deg, #b94efc, #7725eb);
+            border-radius: 0.375rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover .logo-box {
+            box-shadow: 0 0 20px rgba(92, 60, 250, 0.5);
+        }
+
+        .logo-text {
+            background: linear-gradient(90deg, #8960fa, #4406d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 0.25rem;
+            list-style: none;
+        }
+
+        @media (min-width: 1024px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-links li a {
+            display: block;
+            padding: 0.5rem 1rem;
+            color: rgba(245, 245, 245, 0.8);
+            text-decoration: none;
+            position: relative;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links li a:hover {
+            color: #a560fa;
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 1rem;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #8960fa, #8125eb);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links li a:hover::after {
+            width: calc(100% - 2rem);
+        }
+
+        .search-bar {
+            display: none;
+            gap: 0.5rem;
+            flex: 1;
+            max-width: 18rem;
+            margin: 0 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .search-bar {
+                display: flex;
+                position: relative;
+            }
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.5rem 1rem 0.5rem 2.5rem;
+            background-color: rgba(128, 59, 246, 0.1);
+            border: 1px solid rgba(103, 59, 246, 0.3);
+            border-radius: 0.5rem;
+            color: var(--foreground);
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: #7a60fa;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(245, 245, 245, 0.5);
+        }
+
+        .signin-btn {
+            display: none;
+            padding: 0.5rem 1.5rem;
+            background-color: #a23bf6;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        @media (min-width: 768px) {
+            .signin-btn {
+                display: flex;
+            }
+        }
+
+        .signin-btn:hover {
+            background-color: #8825eb;
+            box-shadow: 0 0 20px rgba(109, 59, 246, 0.5);
+        }
+
+        .menu-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background-color: transparent;
+            border: none;
+            color: var(--foreground);
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        @media (min-width: 1024px) {
+            .menu-btn {
+                display: none;
+            }
+        }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      animation: slideUp 0.6s ease-out;
+    }
+
+    .page-title {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      color: white;
+    }
+
+    .manwha-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .manwha-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .manwha-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+      border-color: var(--primary);
+    }
+
+    .manwha-cover {
+      width: 100%;
+      height: 300px;
+      background: linear-gradient(135deg, #1a0f25 0%, #2d1b4e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #707070;
+      font-size: 0.875rem;
+    }
+
+    .manwha-info {
+      padding: 1.5rem;
+    }
+
+    .manwha-title {
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      color: white;
+    }
+
+    .manwha-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      color: #a0a0a0;
+      margin-bottom: 1rem;
+    }
+
+    .manwha-status {
+      display: inline-block;
+      background-color: rgba(139, 92, 246, 0.2);
+      color: var(--accent);
+      padding: 0.25rem 0.75rem;
+      border-radius: 1rem;
+      font-size: 0.75rem;
+    }
+
+
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 1rem;
+        font-size: 0.9rem;
+      }
+      .manwha-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+      .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+        /* Footer */
+        footer {
+            background-color: rgba(0, 0, 0, 0.8);
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 4rem 1.5rem;
+            color: var(--foreground);
+        }
+
+        .footer-container {
+            max-width: 80rem;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand h3 {
+            color: #9860fa;
+            font-size: 1.5rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.875rem;
+            color: rgba(245, 245, 245, 0.6);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .social-link {
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: rgba(153, 59, 246, 0.2);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #8e60fa;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background-color: rgba(128, 59, 246, 0.4);
+        }
+
+        .footer-column ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-column ul li a {
+            text-decoration: none;
+            color: rgba(245, 245, 245, 0.7);
+            font-size: 0.875rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: #6b1bffb1;
+        }
+
+        .footer-divider {
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+            padding-top: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: rgba(245, 245, 245, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .footer-divider {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+  </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container" style="position: sticky;">
+            <a href="#" class="logo">
+                <div class="logo-box">A</div>
+                <span class="logo-text">Azure Scans</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="manwhas.html">Manwhas</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Search manhwas...">
+            </div>
+
+            <button class="signin-btn">Sign In</button>
+
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+        </div>
+    </nav>
+
+  <div class="container">
+    <h1 class="page-title">Explore Manwhas</h1>
+    <div class="manwha-grid">
+      <div class="manwha-card">
+        <div class="manwha-cover" style="background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); color: white; font-weight: bold; font-size: 1.2rem;">Solo Leveling</div>
+        <div class="manwha-info">
+          <div class="manwha-title">Solo Leveling</div>
+          <div class="manwha-meta">
+            <span>Action, Fantasy</span>
+            <span class="manwha-status">Ongoing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="manwha-card">
+        <div class="manwha-cover" style="background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%); color: white; font-weight: bold; font-size: 1.2rem;">Tower of God</div>
+        <div class="manwha-info">
+          <div class="manwha-title">Tower of God</div>
+          <div class="manwha-meta">
+            <span>Adventure, Fantasy</span>
+            <span class="manwha-status">Ongoing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="manwha-card">
+        <div class="manwha-cover" style="background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%); color: white; font-weight: bold; font-size: 1.2rem;">God of High School</div>
+        <div class="manwha-info">
+          <div class="manwha-title">God of High School</div>
+          <div class="manwha-meta">
+            <span>Action, School</span>
+            <span class="manwha-status">Completed</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="manwha-card">
+        <div class="manwha-cover" style="background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%); color: white; font-weight: bold; font-size: 1.2rem;">Omniscient Reader</div>
+        <div class="manwha-info">
+          <div class="manwha-title">Omniscient Reader</div>
+          <div class="manwha-meta">
+            <span>Fantasy, Mystery</span>
+            <span class="manwha-status">Ongoing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="manwha-card">
+        <div class="manwha-cover" style="background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%); color: white; font-weight: bold; font-size: 1.2rem;">Solo Max Level Newbie</div>
+        <div class="manwha-info">
+          <div class="manwha-title">Solo Max Level Newbie</div>
+          <div class="manwha-meta">
+            <span>Action, Fantasy</span>
+            <span class="manwha-status">Ongoing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="manwha-card">
+        <div class="manwha-cover" style="background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%); color: white; font-weight: bold; font-size: 1.2rem;">Eleceed</div>
+        <div class="manwha-info">
+          <div class="manwha-title">Eleceed</div>
+          <div class="manwha-meta">
+            <span>Action, SuperPower</span>
+            <span class="manwha-status">Ongoing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="manwha-card">
+        <div class="manwha-cover" style="background: linear-gradient(135deg, #a78bfa 0%, #6d28d9 100%); color: white; font-weight: bold; font-size: 1.2rem;">The Beginning After End</div>
+        <div class="manwha-info">
+          <div class="manwha-title">The Beginning After End</div>
+          <div class="manwha-meta">
+            <span>Fantasy, Reincarnation</span>
+            <span class="manwha-status">Ongoing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="manwha-card">
+        <div class="manwha-cover" style="background: linear-gradient(135deg, #6d28d9 0%, #a78bfa 100%); color: white; font-weight: bold; font-size: 1.2rem;">Nano Machine</div>
+        <div class="manwha-info">
+          <div class="manwha-title">Nano Machine</div>
+          <div class="manwha-meta">
+            <span>Sci-Fi, Action</span>
+            <span class="manwha-status">Ongoing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+       <br>
+       <br> 
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-column footer-brand">
+                    <h3>Azure Scans</h3>
+                    <p>Your gateway to premium manhwa and manga. Discover thousands of stories spanning multiple genres.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">f</a>
+                        <a href="#" class="social-link">𝕏</a>
+                        <a href="#" class="social-link">in</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="manwhas.html">Manhwas</a></li>
+                        <li><a href="about.htm">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="#recommend">Recommendations</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#action">Action</a></li>
+                        <li><a href="#fantasy">Fantasy</a></li>
+                        <li><a href="#romance">Romance</a></li>
+                        <li><a href="#thriller">Thriller</a></li>
+                        <li><a href="#all-genres">All Genres</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="#report">Report Issue</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-divider">
+                <p>© 2025 Azyure Scans. All rights reserved.</p>
+                <p style="text-align: right;">Premium manhwa & manga reading platform</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

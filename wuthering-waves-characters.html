@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wuthering Waves</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">⚡ Wuthering Waves</div>
+            <ul class="nav-links">
+                <li><a href="#characters">Resonators</a></li>
+                <li><a href="#features">Features</a></li>
+                 <li><a href="#about">About</a></li>
+               
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">WUTHERING WAVES</h1>
+            <p class="hero-subtitle">Immerse yourself in the world of resonators</p>
+            <div class="hero-divider"></div>
+            <p class="hero-description">Discover the diverse and powerful characters of Wuthering Waves. Each resonator brings unique abilities, captivating stories, and stunning combat power to the battlefield.</p>
+        </div>
+    </section>
+
+    <!-- CAROUSEL SECTION -->
+    <section id="characters" class="carousel-section">
+        <div class="section-header">
+            <h2>Resonator Showcase</h2>
+            <p>Explore our unique ⭐⭐⭐⭐⭐ heroes</p>
+        </div>
+
+        <!-- FULL WIDTH CAROUSEL -->
+        <div class="carousel-wrapper">
+            <!-- Carousel Container with buttons inside -->
+            <div class="carousel-container">
+                <!-- Previous Button -->
+                <button class="carousel-nav carousel-prev" onclick="previousSlide()">
+                    <span>‹</span>
+                </button>
+
+                <!-- Slide 1: Carlota -->
+                <div class="carousel-slide active">
+                    <img src="images/carlota.png" alt="Carlota">
+                </div>
+
+                <!-- Slide 2: Iuno -->
+                <div class="carousel-slide">
+                    <img src="images/iuno.jpg" alt="Iuno">
+                </div>
+
+                <!-- Slide 3: Galbrena -->
+                <div class="carousel-slide">
+                    <img src="images/galbrena.png" alt="Galbrena">
+                </div>
+
+                <!-- Slide 4: Carthe -->
+                <div class="carousel-slide">
+                    <img src="images/carthe.jpg" alt="Carthe">
+                </div>
+
+                <!-- Slide 5: Shorekeeper -->
+                <div class="carousel-slide">
+                    <img src="images/shorekeeper.jpg" alt="Shorekeeper">
+                </div>
+
+                <!-- Next Button -->
+                <button class="carousel-nav carousel-next" onclick="nextSlide()">
+                    <span>›</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- CHARACTER INFO PANEL -->
+        <div class="character-panel style=">
+            <div class="character-info">
+                <h2 id="character-name">Carlota</h2>
+                <div class="character-role-badge" id="character-role">Echo Warrior</div>
+                <p id="character-description">A fierce fighter with command over echoing resonance. Carlota strikes with precision and leaves her enemies bewildered by her powerful echo-based attacks.</p>
+                <div class="character-stats">
+                    <div class="stat"><span>Rarity</span><span id="char-rarity">⭐⭐⭐⭐</span></div>
+                    <div class="stat"><span>Element</span><span id="char-element">Echo</span></div>
+                    <div class="stat"><span>Class</span><span id="char-class">DPS</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INDICATORS -->
+        <div class="carousel-indicators">
+            <span class="indicator active" onclick="goToSlide(0)"></span>
+            <span class="indicator" onclick="goToSlide(1)"></span>
+            <span class="indicator" onclick="goToSlide(2)"></span>
+            <span class="indicator" onclick="goToSlide(3)"></span>
+            <span class="indicator" onclick="goToSlide(4)"></span>
+        </div>
+    </section>
+
+    <!-- CHARACTER GRID PREVIEW -->
+    <section id="features" class="features-section">
+        <div class="section-header">
+            <h2>Resonator Abilities</h2>
+            <p>Each resonator brings unique powers</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Echo Mastery</h3>
+                <p>Command the power of echoing resonance to confuse and overwhelm enemies with precise strikes.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>Celestial Bond</h3>
+                <p>Harness cosmic energy to heal allies and unleash devastating multi-hit combinations.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔥</div>
+                <h3>Infernal Power</h3>
+                <p>Wield destructive flames to deal massive area damage and control the battlefield.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">❄️</div>
+                <h3>Frost Barrier</h3>
+                <p>Freeze enemies in place and protect your team with powerful crowd control abilities.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌊</div>
+                <h3>Ethereal Healing</h3>
+                <p>Restore the vitality of fallen allies and provide continuous support during intense battles.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚔️</div>
+                <h3>Combat Synergy</h3>
+                <p>Build the perfect team by combining character abilities for devastating combo attacks.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about-section">
+        <div class="about-container">
+            <div class="about-content">
+                <h2>About Wuthering Waves</h2>
+                <p>Wuthering Waves is an action-packed RPG that blends fast-paced combat with compelling character stories. Enter a world threatened by the Midnight Hour, where resonators fight to protect humanity and uncover the truth of their existence.</p>
+                <ul class="about-list">
+                    <li>🎮 Real-time action combat with responsive controls</li>
+                    <li>📖 Engaging character narratives and world-building</li>
+                    <li>🌟 Diverse roster of powerful resonators to collect</li>
+                    <li>🎯 Strategic team building and combat synergies</li>
+                    <li>🌍 Explore vast, beautifully crafted environments</li>
+                </ul>
+            </div>
+            <div class="about-stats">
+                <div class="stat-box">
+                    <h3>5+</h3>
+                    <p>Unique Characters</p>
+                </div>
+                <div class="stat-box">
+                    <h3>100+</h3>
+                    <p>Combat Abilities</p>
+                </div>
+                <div class="stat-box">
+                    <h3>∞</h3>
+                    <p>Adventure Awaits</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About WUWA Hub</h3>
+                <p>Your ultimate guide to Wuthering Waves characters, abilities, and game mechanics.</p>
+                <div class="social-links">
+                    <a href="#" title="Discord" class="social-link">𝐃</a>
+                    <a href="#" title="Twitter" class="social-link">𝕏</a>
+                    <a href="#" title="YouTube" class="social-link">▶</a>
+                    <a href="#" title="Instagram" class="social-link">📷</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Navigation</h3>
+                <a href="#characters">Resonators</a>
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Character Classes</h3>
+                <a href="#" onclick="filterClass('DPS')">DPS</a>
+                <a href="#" onclick="filterClass('Support')">Support</a>
+                <a href="#" onclick="filterClass('Sub DPS')">Sub DPS</a>
+                <a href="#" onclick="filterClass('Healer')">Healer</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Support & Legal</h3>
+                <a href="#">Help Center</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Report Issue</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Wuthering Waves. All rights reserved. | <strong>WUWA Hub</strong> - Unofficial Character Database</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
